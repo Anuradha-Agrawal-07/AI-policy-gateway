@@ -1,17 +1,19 @@
-# 🔐 Privacy-First LLM Middleware
+# 🔐 Privacy-First AI Policy Gateway
 
-**FastAPI · MongoDB · Ollama · Llama3 · Role-Based Access Control · Audit Logs**
+
+**FastAPI · MongoDB · Ollama · Llama3 · Policy Engine · RBAC · Audit Logs**
 
 ---
 
 ## 📌 Overview
 
-This project implements a **privacy-first backend middleware** for Large Language Models (LLMs).  
-It ensures that **sensitive user data is sanitized before any LLM interaction**, enforcing privacy, policy control, and auditability by design.
+This project implements a **privacy-first AI policy gateway** for Large Language Models (LLMs).  
+It enforces deterministic policy rules and sanitizes sensitive user data **before any LLM inference**, ensuring privacy, governance, and auditability by design.
 
-Instead of sending raw user input directly to an LLM, the system applies **rule-based masking and redaction**, resolves policy priority, and forwards **only sanitized text** to the model.
+Instead of forwarding raw user input directly to an LLM, the gateway applies **rule-based masking and redaction**, resolves policy priority, and forwards **only sanitized text** to the model.
 
-The service is designed as an **API-first backend middleware**, similar to real-world AI gateways and internal security services.
+The system is designed as an **API-first gateway**, acting as the enforcement boundary between client applications and LLM inference.
+.
 
 ---
 
@@ -62,6 +64,8 @@ Local LLM (Ollama - Llama3)
    ↓
 Safe Response
 ```
+The gateway serves as the single entry point for all LLM-bound requests, enforcing policies and sanitization before inference.
+
 
 ---
 
@@ -190,7 +194,8 @@ Only sanitized text is sent to the LLM via a controlled prompt.
 
 ---
 
-## 🔒 Endpoint Security Model
+## 🔒 API Security & Access Model
+
 
 ### Public Endpoints
 - `/register`
@@ -268,6 +273,13 @@ A frontend is intentionally omitted.
 ✔ Production-style backend architecture  
 
 ---
+
+## 🚫 Why the Implementation Is Not Public
+
+The core implementation is intentionally kept private due to the security-sensitive nature of policy logic, rule evaluation, and data-handling mechanisms.
+
+This repository documents the system design, architecture, and behavior without exposing enforcement logic that would be unsafe to publish.
+
 
 ### Final Note
 
